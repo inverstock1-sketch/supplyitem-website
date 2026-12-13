@@ -19,5 +19,7 @@
 </div><div class="wrap base"><span>&copy; 2026 Supply Item LLC. All rights reserved.</span><span>Brand names are trademarks of their respective owners. <a href="privacy.html" style="display:inline">Privacy Policy</a></span></div></footer>
 <script>{const f=document.getElementById('find');if(f)f.addEventListener('submit',e=>{e.preventDefault();const v=f.querySelector('input').value.trim();location.href='contact.html'+(v?'#item='+encodeURIComponent(v):'')});
 const it=document.getElementById('items');if(it&&location.hash.startsWith('#item=')){it.value=decodeURIComponent(location.hash.slice(6))}
-for(const q of document.querySelectorAll('form.mq')){q.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(q);let b='';for(const [k,v] of d)if(v)b+=k+': '+v+'\n';
-location.href='mailto:sales@supplyitem.com?subject='+encodeURIComponent('Quote request - '+(d.get('Agency / Company')||d.get('Name')||'Website'))+'&body='+encodeURIComponent(b);const n=q.querySelector('.note');if(n)n.textContent='Your email app should open with the request. If it does not, email sales@supplyitem.com or call (504) 722-0371.'})}}</script></body></html>
+for(const q of document.querySelectorAll('form.mq')){q.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(q);d.append('_subject','Quote request - '+(d.get('Agency / Company')||d.get('Name')||'Website'));
+const b=q.querySelector('button'),n=q.querySelector('.note');b.disabled=true;b.textContent='Sending...';
+try{const r=await fetch('https://formspree.io/f/mwlbokon',{method:'POST',body:d,headers:{Accept:'application/json'}});if(!r.ok)throw 0;q.reset();b.textContent='Sent';if(n)n.textContent='Thank you. We received your request and will reply within one business day.';}
+catch(x){b.disabled=false;b.textContent='Try Again';if(n)n.textContent='Sorry, the request did not go through. Please email sales@supplyitem.com or call (504) 722-0371.';}})}}</script></body></html>
